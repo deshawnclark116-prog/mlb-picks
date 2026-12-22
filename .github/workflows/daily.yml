@@ -1,7 +1,6 @@
 name: Daily Predictions
 on:
-  schedule:
-    - cron: '0 11 * * *'   # runs 7am ET daily
+  # Scheduled polling paused: no allocation from the shared quota.
   workflow_dispatch:       # lets you run it manually from phone
 jobs:
   build:
@@ -14,7 +13,7 @@ jobs:
       - run: pip install requests
       - run: python scripts/fetch.py
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: '' # paused until explicitly allocated
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
